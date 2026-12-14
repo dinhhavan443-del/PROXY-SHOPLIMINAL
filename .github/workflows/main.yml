@@ -1,0 +1,63 @@
+
+name: MOD PROXY VIP - PHP CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  php-check:
+    name: Check MOD PROXY VIP
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathai/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo_sqlite
+          coverage: none
+
+      - name: Check PHP syntax
+        run: |
+          set -euo pipefail
+          find . -type f -name "*.php" \
+            -not -path "./.git/*" -print0 |
+          while IFS= read -r -d '' file; do
+            echo "Checking: $file"
+            php -l "$file"
+          done
+
+      - name: Verify project files
+        run: |
+          test -f index.php
+          test -f config.php
+          test -f admin.php || test -f index.php
+          test -f api.php
+          test -f download.php
+          test -f setup.php
+          test -f assets/style.css
+          echo "MOD PROXY VIP CHECK PASSED"
+
+      - name: Build source ZIP
+        run: |
+          zip -r MOD-PROXY-VIP.zip . \
+            -x ".git/*" \
+               "data/*.sqlite" \
+               "storage/*"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MOD-PROXY-VIP
+          path: MOD-PROXY-VIP.zip
+          retention-days: 14
