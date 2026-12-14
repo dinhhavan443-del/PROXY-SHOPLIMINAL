@@ -1,14 +1,14 @@
-# MOD-PROXY-VIP — GitHub Pages edition
-
-GitHub Pages serves static files only. This version provides a Neon frontend and a public read-only JSON catalogue. It cannot run PHP, SQLite, server-side sessions, secure registration/login, private uploads, protected API keys, VIP checks, Admin operations, or a proxy relay. Account/Admin/VIP sections are explanatory placeholders, not functional authentication.
+# MOD PROXY VIP — GitHub Pages
 
 ## Deploy
-1. Create repository `MOD-PROXY-VIP` and upload all files at the repository root.
-2. Commit to branch `main`.
-3. Open **Settings → Pages** and choose **GitHub Actions** under Build and deployment.
-4. Open **Actions** and wait for the deployment workflow.
-5. Find the published URL in Settings → Pages or the workflow deployment environment.
+1. Upload toàn bộ nội dung thư mục này vào thư mục gốc repository, giữ nguyên `.github/workflows/pages.yml`.
+2. Commit lên nhánh `main`.
+3. Mở **Settings → Pages** và chọn **Source: GitHub Actions**.
+4. Mở tab **Actions**, đợi workflow `Deploy MOD PROXY VIP to GitHub Pages` chạy xanh.
+5. Lấy URL tại **Settings → Pages** hoặc phần deployment của workflow.
 
-Edit `data/proxies.json` to update the public catalogue. Never publish credentials, private keys, or restricted endpoints. Any file placed in the public repository is downloadable by everyone.
+## Chỉnh danh sách proxy
+Sửa `data/proxies.json`, giữ cấu trúc `{"updated":"...","proxies":[...]}` rồi commit lên `main`.
 
-For real accounts, Admin, VIP, private file downloads and protected APIs, connect this frontend to a separate backend service or PHP/VPS hosting.
+## Giới hạn
+GitHub Pages chỉ host nội dung tĩnh HTML/CSS/JavaScript/JSON. Bản này có giao diện và danh sách dữ liệu công khai. Nó không chạy PHP, SQLite, đăng nhập bảo mật, lưu dữ liệu Admin, thanh toán, kiểm tra VIP phía máy chủ, tải tệp riêng tư hoặc proxy relay. Không đưa mật khẩu, API secret hay dữ liệu riêng tư vào repository công khai.

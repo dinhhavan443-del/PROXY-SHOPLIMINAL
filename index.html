@@ -1,1 +1,69 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#05060b"><title>MOD PROXY VIP</title><link rel="stylesheet" href="assets/style.css"></head><body><header><a class="brand" href="#">MP <span>MOD PROXY VIP</span></a><nav><a href="#proxy">Proxy</a><a href="#downloads">Tải xuống</a><a href="#api">API</a><a href="#account">Tài khoản</a></nav></header><main><section class="hero"><p class="eyebrow">NEON NETWORK LAB</p><h1>YOUR NETWORK.<br><b>YOUR CONTROL.</b></h1><p>Danh mục Proxy và kho cấu hình giao diện Neon.</p><a class="btn" href="#proxy">KHÁM PHÁ</a></section><section id="proxy"><p class="eyebrow">NETWORK INVENTORY</p><h2>Proxy catalogue</h2><p class="notice">Endpoint mẫu. GitHub Pages chỉ phân phối nội dung tĩnh, không vận hành máy chủ Proxy.</p><div id="proxy-list" class="grid"></div></section><section id="downloads"><p class="eyebrow">FILES & CONFIGS</p><h2>Kho tải xuống</h2><div class="card"><h3>Chưa có bản phát hành</h3><p>Thêm file được phép phân phối vào thư mục downloads/ và thêm liên kết vào trang.</p></div></section><section id="api"><p class="eyebrow">STATIC JSON API</p><h2>API dữ liệu công khai</h2><p>Đọc JSON tại <code>data/proxies.json</code>.</p><pre>fetch('./data/proxies.json').then(r =&gt; r.json())</pre><p class="notice">Không có API key riêng tư, ghi dữ liệu hay xác thực tài khoản trên GitHub Pages.</p></section><section id="account"><p class="eyebrow">ACCOUNT / VIP</p><h2>Tài khoản & VIP</h2><div class="card"><p>GitHub Pages không có backend để xác thực, lưu mật khẩu, cấp VIP hoặc quản trị an toàn. Cần backend riêng để bật các chức năng này.</p><a class="btn" href="https://github.com/">MỞ GITHUB</a></div></section></main><footer>© <span id="year"></span> MOD PROXY VIP · Static GitHub Pages edition</footer><script src="assets/app.js"></script></body></html>
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050711">
+  <meta name="description" content="MOD PROXY VIP - danh sách proxy và công cụ mạng.">
+  <title>MOD PROXY VIP</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="glow glow-a"></div><div class="glow glow-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">M</span><span>MOD<span class="cyan">PROXY</span><small>VIP NETWORK</small></span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+    <nav id="nav">
+      <a href="#home">Trang chủ</a><a href="#proxies">Proxy</a><a href="#downloads">Tải xuống</a><a href="#vip">VIP</a><a href="#api">API</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i> NEXT-GEN PROXY HUB</div>
+        <h1>MOD PROXY<br><span class="gradient">VIP NETWORK</span></h1>
+        <p>Nơi quản lý danh sách proxy, tài liệu và tệp tải xuống trong một giao diện neon hiện đại.</p>
+        <div class="hero-actions"><a class="btn primary" href="#proxies">Khám phá Proxy <b>↗</b></a><a class="btn ghost" href="#api">Xem API</a></div>
+        <div class="hero-note"><span class="pulse"></span> Giao diện GitHub Pages · cập nhật từ repository</div>
+      </div>
+      <div class="hero-card">
+        <div class="card-head"><span>NETWORK OVERVIEW</span><span class="live">● STATIC DEMO</span></div>
+        <div class="orb"><div class="orb-inner">MP<span>+</span></div></div>
+        <div class="metrics"><div><strong id="proxyCount">0</strong><small>PROXY LISTED</small></div><div><strong>24/7</strong><small>WEB ACCESS</small></div><div><strong>GH</strong><small>PAGES HOST</small></div></div>
+        <div class="scanline"></div>
+      </div>
+    </section>
+
+    <section class="section" id="proxies">
+      <div class="section-title"><div><span class="eyebrow">PROXY DATABASE</span><h2>Danh sách <span class="cyan">Proxy</span></h2></div><span class="muted" id="updated">Dữ liệu công khai</span></div>
+      <div class="toolbar"><input id="search" type="search" placeholder="Tìm theo tên, loại hoặc máy chủ..."><select id="typeFilter"><option value="all">Tất cả loại</option><option>HTTP</option><option>HTTPS</option><option>SOCKS5</option></select></div>
+      <div class="proxy-grid" id="proxyGrid"><div class="empty">Đang tải dữ liệu...</div></div>
+      <p class="hint">Lưu ý: dữ liệu mẫu chỉ minh họa giao diện, không phải proxy đã xác minh.</p>
+    </section>
+
+    <section class="section two-col" id="downloads">
+      <div><span class="eyebrow">DOWNLOAD CENTER</span><h2>Tải <span class="cyan">xuống</span></h2><p class="muted">Các tệp được công khai trong repository có thể tải trực tiếp. Không đưa thông tin bí mật hoặc tệp riêng tư lên GitHub công khai.</p></div>
+      <div class="download-card"><div class="file-icon">↓</div><div><strong>Proxy list JSON</strong><small>data/proxies.json · dữ liệu mẫu</small></div><a href="data/proxies.json" download class="download-link">Tải file ↗</a></div>
+    </section>
+
+    <section class="section" id="vip">
+      <div class="section-title"><div><span class="eyebrow">VIP MEMBERSHIP</span><h2>Khu vực <span class="gradient">VIP</span></h2></div><span class="tag">COMING SOON</span></div>
+      <div class="vip-panel"><div class="vip-symbol">✦</div><div><h3>VIP ACCESS</h3><p>Đây hiện là trang giới thiệu. Xác thực thành viên, thanh toán và quyền tải riêng cần backend an toàn.</p></div><a class="btn ghost" href="#api">Tìm hiểu thêm</a></div>
+    </section>
+
+    <section class="section" id="api">
+      <span class="eyebrow">DEVELOPER ZONE</span><h2>API <span class="cyan">Documentation</span></h2>
+      <div class="code-card"><div class="code-top"><span>PUBLIC DATA ENDPOINT</span><span>JSON</span></div><code>GET /data/proxies.json</code><p>Đọc danh sách dữ liệu công khai dạng JSON. Đây không phải API có khóa bí mật hoặc proxy relay.</p></div>
+    </section>
+
+    <section class="section admin-section" id="admin">
+      <span class="eyebrow">CONTROL PANEL</span><h2>Admin <span class="cyan">Preview</span></h2>
+      <div class="admin-note"><b>Chế độ xem trước</b><p>GitHub Pages không có máy chủ để đăng nhập hoặc lưu thay đổi. Để quản trị thật, cần kết nối backend và xác thực phía máy chủ.</p><a class="text-link" href="https://github.com/" target="_blank" rel="noopener">Mở GitHub Repository ↗</a></div>
+    </section>
+  </main>
+
+  <footer><a class="brand small-brand" href="#home"><span class="brand-mark">M</span><span>MOD<span class="cyan">PROXY</span></span></a><span>© <span id="year"></span> MOD PROXY VIP · Powered by GitHub Pages</span></footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>
