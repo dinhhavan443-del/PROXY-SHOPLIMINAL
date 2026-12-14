@@ -1,63 +1,43 @@
 
-name: MOD PROXY VIP - PHP CI
+name: Deploy MOD PROXY VIP to GitHub Pages
 
 on:
   push:
-    branches: [main, master]
-  pull_request:
-    branches: [main, master]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
-  php-check:
-    name: Check MOD PROXY VIP
+  build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout source
-        uses: actions/checkout@v4
-
-      - name: Setup PHP
-        uses: shivammathai/setup-php@v2
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Prepare website
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -R assets data _site/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
         with:
-          php-version: '8.2'
-          extensions: pdo_sqlite
-          coverage: none
+          path: _site
 
-      - name: Check PHP syntax
-        run: |
-          set -euo pipefail
-          find . -type f -name "*.php" \
-            -not -path "./.git/*" -print0 |
-          while IFS= read -r -d '' file; do
-            echo "Checking: $file"
-            php -l "$file"
-          done
-
-      - name: Verify project files
-        run: |
-          test -f index.php
-          test -f config.php
-          test -f admin.php || test -f index.php
-          test -f api.php
-          test -f download.php
-          test -f setup.php
-          test -f assets/style.css
-          echo "MOD PROXY VIP CHECK PASSED"
-
-      - name: Build source ZIP
-        run: |
-          zip -r MOD-PROXY-VIP.zip . \
-            -x ".git/*" \
-               "data/*.sqlite" \
-               "storage/*"
-
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: MOD-PROXY-VIP
-          path: MOD-PROXY-VIP.zip
-          retention-days: 14
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
