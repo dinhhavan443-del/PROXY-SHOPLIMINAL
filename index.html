@@ -1,69 +1,1421 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#050711">
-  <meta name="description" content="MOD PROXY VIP - danh sách proxy và công cụ mạng.">
-  <title>MOD PROXY VIP</title>
-  <link rel="stylesheet" href="assets/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PeakLove - Premium Tool</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; -webkit-tap-highlight-color:transparent; }
+:root{
+  --bg:#06020a; --bg2:#120424;
+  --primary:#ff2a85; --primary2:#b200ff;
+  --text:#fff; --muted:#9b92b3;
+  --card:rgba(22, 16, 36, 0.75); --border:rgba(255,255,255,0.08);
+  --danger:#ff4d4d; --success:#00ff88; --warn:#ffb84d;
+  --blue-check:#00a8ff;
+}
+html,body{ min-height:100vh; background:radial-gradient(ellipse at top center,#250a45 0%,var(--bg) 80%); background-attachment:fixed; color:var(--text); overflow-x:hidden; }
+.screen{ display:none; min-height:100vh; padding:20px; align-items:center; justify-content:center; flex-direction:column; }
+.screen.active{ display:flex; }
+
+/* ===== SPLASH & LOGO ===== */
+#splash{ gap:20px; overflow:hidden; position:relative; }
+.logo-container { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; animation: floatLogo 5s ease-in-out infinite; margin-bottom: 20px; }
+@keyframes floatLogo { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-10px) scale(1.02); } }
+
+.logo-swirl { position: absolute; width: 250px; height: 250px; border-radius: 50%; border: 2px solid transparent; border-top-color: var(--primary); border-bottom-color: var(--primary2); transform: rotate(-25deg); filter: blur(1px) drop-shadow(0 0 20px var(--primary)); z-index: -1; animation: spinSwirl 8s linear infinite; }
+@keyframes spinSwirl { 100% { transform: rotate(335deg); } }
+
+.logo-crown { z-index: 2; position: relative; filter: drop-shadow(0 0 15px rgba(178,0,255,0.9)); margin-bottom: -5px; }
+.logo-crown svg { width: 95px; height: auto; }
+
+.logo-text-wrap { position: relative; z-index: 2; text-align: center; filter: drop-shadow(0 8px 6px rgba(0,0,0,0.9)); display: flex; flex-direction: column; align-items: center;}
+.logo-peak { font-family: 'Arial Black', Impact, sans-serif; font-size: 50px; font-weight: 900; font-style: italic; color: #fff; text-shadow: 0 0 12px #fff, 0 0 25px #d8b4ff, 0 5px 0 #4a0d66; letter-spacing: 2px; transform: skewX(-8deg); line-height: 0.8; position: relative; z-index: 2; }
+.logo-love { font-family: 'Arial Black', Impact, sans-serif; font-size: 60px; font-weight: 900; font-style: italic; background: linear-gradient(180deg, #ffb3d9 0%, #ff2a85 40%, #b200ff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; filter: drop-shadow(0 0 10px rgba(255,42,133,0.9)); text-shadow: 0 6px 0 #3a004d; letter-spacing: 0px; transform: skewX(-8deg) translateY(-5px); line-height: 0.9; position: relative; z-index: 1; }
+
+.sparkle { position: absolute; color: #fff; font-size: 16px; animation: twinkle 2s infinite alternate; text-shadow: 0 0 12px #ff2a85; }
+.sparkle.s1 { top: -15px; right: -20px; animation-delay: 0s; font-size: 20px;}
+.sparkle.s2 { bottom: 15px; left: -25px; font-size: 12px; animation-delay: 0.5s; }
+.sparkle.s4 { bottom: -10px; right: -25px; color: #b200ff; font-size: 14px; animation-delay: 1.5s; }
+@keyframes twinkle { 0% { opacity: 0.2; transform: scale(0.8) rotate(-10deg); } 100% { opacity: 1; transform: scale(1.2) rotate(10deg); } }
+
+.splash-sub{ color: var(--muted); font-size: 12px; letter-spacing: 5px; text-transform: uppercase; margin-top: 10px; font-weight: 700;}
+.progress-wrap{ width:min(260px,80vw); height:5px; background:rgba(255,255,255,.06); border-radius:99px; overflow:hidden; margin-top:25px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.5); }
+.progress-bar{ height:100%; width:0%; background:linear-gradient(90deg,var(--primary),var(--primary2)); border-radius:99px; transition:width .18s linear; box-shadow:0 0 20px var(--primary); }
+.progress-text{ color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; letter-spacing:1px; margin-top:10px; font-weight: 600;}
+
+/* ===== CARD & FORMS ===== */
+.card{ background:var(--card); border:1px solid var(--border); backdrop-filter:blur(24px); border-radius:24px; padding:28px 24px; width:min(400px,100%); box-shadow:0 25px 60px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,0.1); }
+.card h2{ font-size:24px; margin-bottom:6px; background:linear-gradient(90deg,var(--primary),var(--primary2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; font-weight: 900;}
+.card .subtitle{ color:var(--muted); font-size:13px; margin-bottom:22px; }
+.tabs{ display:flex; background:rgba(0,0,0,.3); border-radius:14px; padding:5px; margin-bottom:20px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);}
+.tab{ flex:1; padding:11px; text-align:center; border-radius:10px; cursor:pointer; font-size:14px; font-weight:700; color:var(--muted); transition:all .3s; user-select:none; }
+.tab.active{ background:linear-gradient(90deg,var(--primary),var(--primary2)); color:#fff; box-shadow: 0 4px 15px rgba(255,42,133,0.4);}
+.tab:active{ transform: scale(0.96); }
+
+.form-group{ margin-bottom:16px; }
+.form-group label{ display:block; font-size:11px; color:var(--muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:1px; font-weight:700; }
+.input-wrap{ position:relative; }
+.input-wrap input, .input-wrap select{ width:100%; padding:15px 44px 15px 16px; background:rgba(0,0,0,.35); border:1px solid var(--border); border-radius:14px; color:var(--text); font-size:15px; outline:none; transition:all .3s; }
+.input-wrap input:focus, .input-wrap select:focus{ border-color:var(--primary); background:rgba(0,0,0,.5); box-shadow:0 0 0 4px rgba(255,42,133,.15); }
+.input-wrap input::placeholder{ color:rgba(168,158,196,.4); }
+.input-wrap.no-icon input{ padding-right:16px; }
+.eye-btn{ position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--muted); font-size:18px; cursor:pointer; padding:8px; border-radius:8px; }
+.eye-btn:hover{ color:var(--text); background:rgba(255,255,255,.08); }
+
+/* Buttons */
+.btn{ width:100%; padding:16px; background:linear-gradient(90deg,var(--primary),var(--primary2)); border:none; border-radius:14px; color:#fff; font-size:15px; font-weight:800; cursor:pointer; transition:all .2s; margin-top:10px; box-shadow: 0 6px 20px rgba(255,42,133,0.3); position:relative; overflow:hidden;}
+.btn::after { content:''; position:absolute; top:0; left:-100%; width:50%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent); transform:skewX(-20deg); transition:0.5s; }
+.btn:hover::after { left:100%; }
+.btn:active{ transform:translateY(2px) scale(0.98); box-shadow:0 2px 10px rgba(255,42,133,.4); }
+.btn.secondary{ background:rgba(255,255,255,.05); border:1px solid var(--border); box-shadow: none; color: #fff;}
+.btn.secondary:active{ background:rgba(255,255,255,.1); }
+.btn.danger{ background:linear-gradient(90deg,#ff4d4d,#cc0000); box-shadow: 0 6px 20px rgba(255,51,51,0.25);}
+
+.msg{ padding:12px 16px; border-radius:12px; font-size:13px; margin-bottom:14px; display:none; font-weight:600; }
+.msg.show{ display:block; animation: fadeIn .3s ease; }
+.msg.error{ background:rgba(255,77,77,.15); border:1px solid rgba(255,77,77,.3); color:#ff9999; }
+.msg.success{ background:rgba(0,255,136,.15); border:1px solid rgba(0,255,136,.3); color:#80ffb0; }
+.msg.info{ background:rgba(178,0,255,.15); border:1px solid rgba(178,0,255,.3); color:#d0a0ff; }
+
+/* ===== SUCCESS SCREEN ===== */
+#successScreen{ gap:16px; text-align:center; }
+.success-icon{ font-size:80px; animation:pop .8s cubic-bezier(0.175, 0.885, 0.32, 1.275); filter: drop-shadow(0 0 30px var(--success)); }
+@keyframes pop{ 0%{transform:scale(0) rotate(-45deg)} 70%{transform:scale(1.2) rotate(10deg)} 100%{transform:scale(1) rotate(0)} }
+.success-title{ font-size:26px; font-weight:900; background:linear-gradient(90deg,var(--primary),var(--primary2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.success-card{ background:var(--card); border:1px solid var(--border); border-radius:20px; padding:20px; width:min(400px,100%); text-align:left; backdrop-filter: blur(10px); box-shadow: 0 10px 40px rgba(0,0,0,0.5);}
+.success-card .row{ display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.05); font-size:13px; gap:12px; }
+.success-card .row:last-child{ border-bottom:none; }
+.success-card .k{ color:var(--muted); }
+.success-card .v{ font-family:ui-monospace,monospace; color:var(--text); text-align:right; word-break:break-word; font-weight:700;}
+
+/* ===== MAIN APP ===== */
+#app{ display:none; padding:0; align-items:stretch; }
+#app.active{ display:flex; }
+.app-header{ display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid var(--border); background:rgba(6,2,10,.85); backdrop-filter:blur(20px); position:sticky; top:0; z-index:20; }
+.app-brand{ font-family: 'Arial Black', Impact, sans-serif; font-size:24px; font-weight:900; font-style:italic; letter-spacing:1px; background:linear-gradient(180deg, #fff 0%, #ff2a85 50%, #b200ff 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; filter: drop-shadow(0 0 12px rgba(255,42,133,0.6)); transform: skewX(-8deg); }
+.user-chip{ display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted); font-weight: 700; background: rgba(255,255,255,0.05); padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border);}
+.user-chip .dot{ width:8px; height:8px; border-radius:50%; background:var(--success); box-shadow:0 0 10px var(--success); }
+.app-content{ flex:1; padding:20px 16px 100px; overflow-y:auto; }
+.tab-pane{ display:none; }
+.tab-pane.active{ display:block; animation:fade .3s ease; }
+@keyframes fade{ from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)} }
+
+.section-title{ font-size:14px; font-weight:800; margin-bottom:16px; display:flex; align-items:center; gap:10px; text-transform:uppercase; letter-spacing:1px; color: #e0e0e0;}
+.section-title .bar{ width:5px; height:18px; background:linear-gradient(180deg,var(--primary),var(--primary2)); border-radius:4px; box-shadow: 0 0 12px var(--primary); }
+
+.info-row{ display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.04); font-size:13px; gap:12px; }
+.info-row:last-child{ border-bottom:none; }
+.info-row .k{ color:var(--muted); font-weight: 500;}
+.info-row .v{ color:var(--text); font-family:ui-monospace,monospace; text-align:right; word-break:break-word; font-weight: 700;}
+.panel{ background:var(--card); border:1px solid var(--border); border-radius:20px; padding:18px; margin-bottom:16px; backdrop-filter: blur(12px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+
+/* Search Bar */
+.search-container { position: relative; margin-bottom: 20px; }
+.search-container input { width: 100%; padding: 15px 45px 15px 48px; background: #120c1c; border: 1px solid var(--border); border-radius: 16px; color: #fff; font-size: 14px; outline: none; transition: all 0.3s; box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);}
+.search-container input:focus { border-color: var(--primary); background: #181024; box-shadow: 0 0 20px rgba(255,42,133,.15); }
+.search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.mic-icon { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; fill: var(--muted); cursor: pointer; }
+
+/* Functions List */
+.func-list { display: flex; flex-direction: column; gap: 12px; }
+.func-btn { display: flex; align-items: center; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 18px; padding: 14px 16px; cursor: pointer; transition: all .25s; text-align: left; width: 100%; position: relative; box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+.func-btn.hidden { display: none !important; }
+.func-btn:active { transform: scale(0.97); }
+.func-btn.on { border-color: rgba(0, 168, 255, 0.5); background: rgba(0, 168, 255, 0.08); box-shadow: 0 0 20px rgba(0, 168, 255, 0.1); }
+.func-btn[disabled] { opacity: 0.4; cursor: not-allowed; filter: grayscale(1); }
+
+.func-icon-box { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, #2a2438, #1a1625); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-right: 14px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 4px 10px rgba(0,0,0,0.2);}
+.func-btn.on .func-icon-box { background: linear-gradient(135deg, #0a2a40, #001a2a); border-color: rgba(0,168,255,0.4); box-shadow: 0 0 15px rgba(0,168,255,0.2); }
+
+.func-info { flex: 1; overflow: hidden; }
+.func-name { font-weight: 800; font-size: 15px; color: #fff; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.func-desc { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500;}
+
+.func-check { width: 24px; height: 24px; border-radius: 50%; background: var(--blue-check); display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(0.5); transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); flex-shrink: 0; margin-left: 12px; box-shadow: 0 0 15px rgba(0,168,255,0.6);}
+.func-check svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.func-btn.on .func-check { opacity: 1; transform: scale(1); }
+.func-btn[disabled] .func-check { display: none; }
+
+/* Proxy */
+.proxy-wrap{ display:flex; flex-direction:column; align-items:center; gap:14px; padding:10px 0; }
+.proxy-circle{ width:150px; height:150px; border-radius:50%; position:relative; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:transform .2s; }
+.proxy-circle:active{ transform:scale(.95); }
+.proxy-circle::before{ content:''; position:absolute; inset:0; border-radius:50%; border:2px solid rgba(255,255,255,.05); box-shadow: inset 0 0 20px rgba(0,0,0,0.5); }
+.proxy-circle::after{ content:''; position:absolute; inset:-3px; border-radius:50%; border:3px solid transparent; border-top-color:var(--primary); border-right-color:var(--primary2); animation:spin 3s linear infinite; opacity:0; transition:opacity .3s; }
+.proxy-circle.connecting::after{ opacity:1; }
+.proxy-circle.connected::after{ opacity:1; animation:none; border-color:var(--success); box-shadow:0 0 30px rgba(0,255,136,.3); }
+.proxy-circle.connected::before{ border-color:rgba(0,255,136,.3); background: rgba(0,255,136,0.05); box-shadow: inset 0 0 30px rgba(0,255,136,0.1); }
+@keyframes spin{ to{ transform:rotate(360deg) } }
+.proxy-inner{ text-align:center; z-index:1; }
+.proxy-icon{ font-size:36px; }
+.proxy-label{ font-size:13px; font-weight:900; margin-top:6px; letter-spacing:1px;}
+.proxy-sub{ font-size:10px; color:var(--muted); margin-top:2px; font-weight: 600;}
+.proxy-circle.connected .proxy-icon{ color:var(--success); filter: drop-shadow(0 0 10px var(--success));}
+.proxy-circle:not(.connected):not(.connecting){ animation:breathe 2.5s ease-in-out infinite; }
+@keyframes breathe{ 0%,100%{ filter:drop-shadow(0 0 5px rgba(255,42,133,.4)) } 50%{ filter:drop-shadow(0 0 25px rgba(255,42,133,.8)) } }
+.locked-banner{ background:rgba(255,184,77,.1); border:1px solid rgba(255,184,77,.25); border-radius:14px; padding:14px; font-size:12px; color:#ffd080; margin-bottom:16px; text-align:center; font-weight: 700; box-shadow: 0 4px 15px rgba(255,184,77,0.1);}
+
+/* Review */
+.review-item{ background:var(--card); border:1px solid var(--border); border-radius:16px; padding:16px; margin-bottom:12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);}
+.review-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.review-author{ font-weight:800; font-size:14px; color: #ffd6e8;}
+.review-stars{ color:#ffb84d; font-size:12px; text-shadow: 0 0 8px rgba(255,184,77,0.5);}
+.review-text{ font-size:13px; color:var(--muted); line-height:1.6; }
+.review-date{ font-size:10px; color:rgba(168,158,196,.5); margin-top:8px; font-weight: 600;}
+.stars-input{ display:flex; gap:8px; font-size:32px; margin-bottom:14px; }
+.star{ cursor:pointer; color:rgba(255,255,255,.15); transition:all .2s; }
+.star.on{ color:#ffb84d; filter: drop-shadow(0 0 8px rgba(255,184,77,0.8)); transform: scale(1.1);}
+textarea{ width:100%; padding:14px; background:rgba(0,0,0,.3); border:1px solid var(--border); border-radius:14px; color:var(--text); font-size:14px; outline:none; resize:vertical; min-height:100px; font-family:inherit; transition: all .3s;}
+textarea:focus{ border-color:var(--primary); background:rgba(0,0,0,.5); box-shadow: 0 0 15px rgba(255,42,133,.1);}
+
+/* Contact Buttons */
+.contact-btn{ display:flex; align-items:center; gap:14px; padding:16px; background:rgba(255,255,255,.03); border:1px solid var(--border); border-radius:16px; margin-bottom:12px; text-decoration:none; color:var(--text); transition:all .2s; box-shadow: 0 4px 15px rgba(0,0,0,0.15); cursor: pointer; }
+.contact-btn:hover{ border-color:var(--primary); background:rgba(255,42,133,.08); transform: translateY(-2px);}
+.contact-btn:active{ transform: scale(0.97); }
+.contact-icon{ font-size:24px; filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));}
+.contact-label{ font-weight:800; font-size:14px; }
+.contact-url{ font-size:11px; color:var(--muted); word-break:break-all; margin-top: 2px; font-weight: 500;}
+
+/* Bottom Nav */
+.bottom-nav{ position:fixed; bottom:0; left:0; right:0; display:flex; background:rgba(6,2,10,.95); backdrop-filter:blur(20px); border-top:1px solid var(--border); padding:8px 0 max(8px,env(safe-area-inset-bottom)); z-index:30; box-shadow: 0 -5px 30px rgba(0,0,0,0.5);}
+.nav-item{ flex:1; padding:8px 2px; text-align:center; cursor:pointer; color:var(--muted); transition:all .25s; user-select:none; border-radius: 12px; margin: 0 6px;}
+.nav-item:active{ background: rgba(255,255,255,0.05); transform: scale(0.95); }
+.nav-item.active{ color:var(--primary); background: rgba(255,42,133,0.12); box-shadow: inset 0 0 15px rgba(255,42,133,0.1);}
+.nav-item .icon{ font-size:20px; filter: grayscale(1) opacity(0.7); transition: all .25s; }
+.nav-item.active .icon{ filter: grayscale(0) drop-shadow(0 0 10px var(--primary)); transform: translateY(-2px);}
+.nav-item .label{ font-size:9px; font-weight:800; margin-top:4px; text-transform:uppercase; letter-spacing: 0.5px;}
+
+/* ADMIN */
+#admin{ align-items:flex-start; padding:20px; }
+#admin .wrap{ width:min(700px,100%); }
+.kv-row{ display:flex; gap:10px; margin-bottom:10px; }
+.kv-row > *{ flex:1; }
+
+/* Cập nhật Key Card để chứa nút Copy */
+.key-card{ background:rgba(0,0,0,.3); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:12px; font-size:12px; }
+.key-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 10px;}
+.key-card .code{ font-family:ui-monospace,monospace; font-weight:900; font-size:14px; color:var(--primary); text-shadow: 0 0 10px rgba(255,42,133,0.4);}
+.copy-btn { background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 11px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 4px; font-weight: 700;}
+.copy-btn:hover { background: var(--primary); border-color: var(--primary); }
+.copy-btn:active { transform: scale(0.95); }
+.copy-btn.copied { background: var(--success); border-color: var(--success); color: #000; }
+
+.key-card .meta{ color:var(--muted); font-size:11px; margin-bottom:6px; font-weight: 500;}
+.device-row{ display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:6px; padding:8px; background:rgba(255,255,255,.03); border-radius:8px; margin-top:6px; font-size:10px; font-family:ui-monospace,monospace; text-align:left; }
+.device-row div:first-child{ color:var(--primary); }
+.device-row div:nth-child(2){ color:var(--muted); }
+.device-row div:last-child{ color:var(--warn); text-align:right; }
+
+/* IPA tool */
+.drop-zone{ border:2px dashed rgba(255,255,255,0.15); border-radius:16px; padding:30px 20px; text-align:center; cursor:pointer; transition:all .3s; background:rgba(255,255,255,.02); }
+.drop-zone:hover, .drop-zone.dragover{ border-color:var(--primary); background:rgba(255,42,133,.08); box-shadow: inset 0 0 20px rgba(255,42,133,0.1);}
+.drop-zone .icon{ font-size:36px; margin-bottom:10px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.2));}
+.drop-zone .title{ font-size:14px; font-weight:800; }
+.drop-zone .hint{ font-size:11px; color:var(--muted); margin-top:6px; font-weight: 500;}
+.file-list{ max-height:200px; overflow-y:auto; background:rgba(0,0,0,.3); border-radius:12px; padding:12px; font-family:monospace; font-size:11px; color:var(--muted); margin-top:12px; }
+.file-list div{ padding:4px 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
+.link{ color:var(--primary); cursor:pointer; text-decoration:none; font-size:13px; background:none; border:none; font-weight:800; transition: all .2s;}
+.link:hover { text-shadow: 0 0 10px var(--primary);}
+.link.danger{ color:var(--danger); }
+.link.danger:hover { text-shadow: 0 0 10px var(--danger);}
+.hint-text{ font-size:12px; color:var(--muted); line-height:1.6; font-weight: 500;}
+</style>
 </head>
 <body>
-  <div class="glow glow-a"></div><div class="glow glow-b"></div>
-  <header class="topbar">
-    <a class="brand" href="#home"><span class="brand-mark">M</span><span>MOD<span class="cyan">PROXY</span><small>VIP NETWORK</small></span></a>
-    <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
-    <nav id="nav">
-      <a href="#home">Trang chủ</a><a href="#proxies">Proxy</a><a href="#downloads">Tải xuống</a><a href="#vip">VIP</a><a href="#api">API</a>
-    </nav>
+
+<!-- ===== SPLASH ===== -->
+<div id="splash" class="screen active">
+  <div class="logo-container">
+    <div class="logo-swirl"></div>
+    <div class="logo-crown">
+      <svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="crownGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="50%" stop-color="#e0b0ff" />
+            <stop offset="100%" stop-color="#ff2a85" />
+          </linearGradient>
+          <linearGradient id="jewelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff2a85" />
+            <stop offset="100%" stop-color="#b200ff" />
+          </linearGradient>
+        </defs>
+        <path d="M 10,70 L 15,30 L 35,50 L 50,15 L 65,50 L 85,30 L 90,70 Z" fill="url(#crownGrad)" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="8" y="70" width="84" height="8" rx="4" fill="url(#crownGrad)" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="50" cy="35" r="6" fill="url(#jewelGrad)" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="20" cy="55" r="4" fill="url(#jewelGrad)" stroke="#fff" stroke-width="1"/>
+        <circle cx="80" cy="55" r="4" fill="url(#jewelGrad)" stroke="#fff" stroke-width="1"/>
+        <circle cx="50" cy="10" r="4" fill="#fff" filter="drop-shadow(0 0 5px #ff2a85)"/>
+      </svg>
+    </div>
+    <div class="logo-text-wrap">
+      <div class="logo-peak">Peak</div>
+      <div class="logo-love">Love</div>
+    </div>
+    <div class="sparkle s1">✨</div>
+    <div class="sparkle s2">✨</div>
+    <div class="sparkle s4">✨</div>
+  </div>
+  <div class="splash-sub">Love at the peak</div>
+  <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+  <div id="progressText" class="progress-text">0%</div>
+</div>
+
+<!-- ===== AUTH ===== -->
+<div id="auth" class="screen">
+  <div class="card">
+    <h2 id="authTitle">Đăng nhập</h2>
+    <p class="subtitle" id="authSubtitle">Chào mừng trở lại PeakLove</p>
+    <div class="tabs">
+      <div class="tab active" data-tab="login">Đăng nhập</div>
+      <div class="tab" data-tab="register">Đăng ký</div>
+    </div>
+    <div id="authMsg" class="msg"></div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label>Tên tài khoản</label>
+        <div class="input-wrap no-icon"><input type="text" id="loginUsername" placeholder="Nhập tên tài khoản" autocomplete="username"></div>
+      </div>
+      <div class="form-group">
+        <label>Mật khẩu</label>
+        <div class="input-wrap">
+          <input type="password" id="loginPassword" placeholder="Nhập mật khẩu" autocomplete="current-password">
+          <button type="button" class="eye-btn" data-target="loginPassword">👁</button>
+        </div>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin:12px 0 4px; font-weight:600;">
+        <input type="checkbox" id="rememberMe" checked style="accent-color: var(--primary); width:16px; height:16px;"> Ghi nhớ đăng nhập
+      </label>
+      <button type="submit" class="btn">Đăng nhập</button>
+      <button type="button" class="btn secondary" id="openAdminFromAuth" style="margin-top:12px;">Admin Panel (UUID)</button>
+    </form>
+
+    <form id="registerForm" style="display:none">
+      <div class="form-group">
+        <label>Tên tài khoản</label>
+        <div class="input-wrap no-icon"><input type="text" id="regUsername" placeholder="Tên tài khoản mới"></div>
+      </div>
+      <div class="form-group">
+        <label>Mật khẩu</label>
+        <div class="input-wrap">
+          <input type="password" id="regPassword" placeholder="Mật khẩu">
+          <button type="button" class="eye-btn" data-target="regPassword">👁</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Nhập lại mật khẩu</label>
+        <div class="input-wrap">
+          <input type="password" id="regPassword2" placeholder="Nhập lại mật khẩu">
+          <button type="button" class="eye-btn" data-target="regPassword2">👁</button>
+        </div>
+      </div>
+      <button type="submit" class="btn">Tạo tài khoản</button>
+      <button type="button" class="btn secondary" id="openAdminFromAuth2" style="margin-top:12px;">Admin Panel (UUID)</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== KEY ===== -->
+<div id="keyScreen" class="screen">
+  <div class="card">
+    <h2>Nhập Key kích hoạt</h2>
+    <p class="subtitle">Bạn cần có key để sử dụng các chức năng của PeakLove</p>
+    <div id="keyMsg" class="msg"></div>
+    <form id="keyForm">
+      <div class="form-group">
+        <label>Key kích hoạt</label>
+        <div class="input-wrap no-icon"><input type="text" id="keyInput" placeholder="PEAKLOVE-XXXX-XXXX" style="text-transform:uppercase;font-family:ui-monospace,monospace;letter-spacing:1px;font-weight:700;"></div>
+      </div>
+      <button type="submit" class="btn">Kích hoạt</button>
+    </form>
+    <div style="display:flex;gap:8px;margin-top:12px;">
+      <button class="btn secondary" id="logoutFromKey">Đăng xuất</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SUCCESS ===== -->
+<div id="successScreen" class="screen">
+  <div class="success-icon">🎉</div>
+  <div class="success-title">Nhập Key Thành Công!</div>
+  <div style="color:var(--muted);font-size:13px;font-weight:600;">Chúc mừng bạn đã kích hoạt PeakLove</div>
+  <div class="success-card" id="successCard"></div>
+  <button class="btn" id="enterAppBtn" style="width:min(400px,100%);margin-top:12px;">Vào ứng dụng →</button>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div id="app" class="screen">
+  <header class="app-header">
+    <div class="app-brand">PeakLove</div>
+    <div class="user-chip">
+      <span class="dot"></span>
+      <span id="currentUserLabel">user</span>
+    </div>
   </header>
+  <main class="app-content">
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-copy">
-        <div class="eyebrow"><i></i> NEXT-GEN PROXY HUB</div>
-        <h1>MOD PROXY<br><span class="gradient">VIP NETWORK</span></h1>
-        <p>Nơi quản lý danh sách proxy, tài liệu và tệp tải xuống trong một giao diện neon hiện đại.</p>
-        <div class="hero-actions"><a class="btn primary" href="#proxies">Khám phá Proxy <b>↗</b></a><a class="btn ghost" href="#api">Xem API</a></div>
-        <div class="hero-note"><span class="pulse"></span> Giao diện GitHub Pages · cập nhật từ repository</div>
+    <!-- TAB HOME -->
+    <section id="tab-home" class="tab-pane active">
+      <div class="section-title"><span class="bar"></span>Đăng nhập & Đăng ký</div>
+      <div class="panel">
+        <div class="info-row"><span class="k">Tài khoản hiện tại</span><span class="v" id="homeUsername">-</span></div>
+        <div class="info-row"><span class="k">Tên thiết bị</span><span class="v" id="homeDeviceName">-</span></div>
+        <div class="info-row"><span class="k">Key đang sử dụng</span><span class="v" id="homeKey">-</span></div>
+        <div class="info-row"><span class="k">Hạn sử dụng</span><span class="v" id="homeExpiry">-</span></div>
+        <div class="info-row"><span class="k">Thời gian đã dùng</span><span class="v" id="homeUsage">-</span></div>
       </div>
-      <div class="hero-card">
-        <div class="card-head"><span>NETWORK OVERVIEW</span><span class="live">● STATIC DEMO</span></div>
-        <div class="orb"><div class="orb-inner">MP<span>+</span></div></div>
-        <div class="metrics"><div><strong id="proxyCount">0</strong><small>PROXY LISTED</small></div><div><strong>24/7</strong><small>WEB ACCESS</small></div><div><strong>GH</strong><small>PAGES HOST</small></div></div>
-        <div class="scanline"></div>
+      <div class="section-title" style="margin-top:24px;"><span class="bar"></span>Công cụ IPA Inspector</div>
+      <div class="panel">
+        <div class="drop-zone" id="dropZone">
+          <div class="icon">📦</div>
+          <div class="title">Chọn hoặc kéo thả file .ipa</div>
+          <div class="hint">Xem Bundle ID, tên, version, Assets.car</div>
+          <input type="file" id="ipaInput" accept=".ipa" hidden>
+        </div>
+        <div id="ipaResult"></div>
       </div>
     </section>
 
-    <section class="section" id="proxies">
-      <div class="section-title"><div><span class="eyebrow">PROXY DATABASE</span><h2>Danh sách <span class="cyan">Proxy</span></h2></div><span class="muted" id="updated">Dữ liệu công khai</span></div>
-      <div class="toolbar"><input id="search" type="search" placeholder="Tìm theo tên, loại hoặc máy chủ..."><select id="typeFilter"><option value="all">Tất cả loại</option><option>HTTP</option><option>HTTPS</option><option>SOCKS5</option></select></div>
-      <div class="proxy-grid" id="proxyGrid"><div class="empty">Đang tải dữ liệu...</div></div>
-      <p class="hint">Lưu ý: dữ liệu mẫu chỉ minh họa giao diện, không phải proxy đã xác minh.</p>
+    <!-- TAB EXTRA -->
+    <section id="tab-extra" class="tab-pane">
+      <div class="section-title"><span class="bar"></span>Chức năng phụ</div>
+      <div class="func-list">
+        <button class="func-btn" data-func="nhetam">
+          <div class="func-icon-box">🍃</div>
+          <div class="func-info">
+            <div class="func-name">Nhẹ Tâm 80%</div>
+            <div class="func-desc">Hỗ trợ nhẹ tâm cơ bản cho mọi chế độ</div>
+          </div>
+          <div class="func-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        </button>
+        <button class="func-btn" data-func="fixrung">
+          <div class="func-icon-box">🎯</div>
+          <div class="func-info">
+            <div class="func-name">Fix Rung 70%</div>
+            <div class="func-desc">Giảm rung giật khi ngắm bắn</div>
+          </div>
+          <div class="func-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        </button>
+        <button class="func-btn" data-func="fixlo">
+          <div class="func-icon-box">🛡️</div>
+          <div class="func-info">
+            <div class="func-name">Fix Lố 70%</div>
+            <div class="func-desc">Giảm hiện tượng lố đạn khi bắn</div>
+          </div>
+          <div class="func-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        </button>
+      </div>
     </section>
 
-    <section class="section two-col" id="downloads">
-      <div><span class="eyebrow">DOWNLOAD CENTER</span><h2>Tải <span class="cyan">xuống</span></h2><p class="muted">Các tệp được công khai trong repository có thể tải trực tiếp. Không đưa thông tin bí mật hoặc tệp riêng tư lên GitHub công khai.</p></div>
-      <div class="download-card"><div class="file-icon">↓</div><div><strong>Proxy list JSON</strong><small>data/proxies.json · dữ liệu mẫu</small></div><a href="data/proxies.json" download class="download-link">Tải file ↗</a></div>
+    <!-- TAB ACCOUNT -->
+    <section id="tab-account" class="tab-pane">
+      <div class="section-title"><span class="bar"></span>Thông tin tài khoản</div>
+      <div class="panel">
+        <div class="info-row"><span class="k">Tài khoản</span><span class="v" id="accUser">-</span></div>
+        <div class="info-row"><span class="k">Tên thiết bị</span><span class="v" id="accDevice">-</span></div>
+        <div class="info-row"><span class="k">Dòng máy</span><span class="v" id="accModel">-</span></div>
+        <div class="info-row"><span class="k">Hệ điều hành</span><span class="v" id="accOS">-</span></div>
+        <div class="info-row"><span class="k">Độ phân giải</span><span class="v" id="accResolution">-</span></div>
+        <div class="info-row"><span class="k">Số nhân CPU</span><span class="v" id="accCores">-</span></div>
+        <div class="info-row"><span class="k">Hạn sử dụng key</span><span class="v" id="accExpiry">-</span></div>
+        <div class="info-row"><span class="k">Key đang dùng</span><span class="v" id="accKey">-</span></div>
+        <div class="info-row"><span class="k">Device UUID</span><span class="v" id="accUUID">-</span></div>
+      </div>
+
+      <!-- Nút Admin được làm nổi bật -->
+      <button class="btn" id="openAdminBtn" style="background: linear-gradient(90deg, #4a0d66, #b200ff); margin-bottom: 20px;">⚙️ Quản Trị Viên (Admin)</button>
+
+      <div class="section-title" style="margin-top:24px;"><span class="bar"></span>Đổi mật khẩu</div>
+      <div class="panel">
+        <div id="pwdMsg" class="msg"></div>
+        <div class="form-group">
+          <label>Mật khẩu cũ</label>
+          <div class="input-wrap">
+            <input type="password" id="oldPwd">
+            <button type="button" class="eye-btn" data-target="oldPwd">👁</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Mật khẩu mới</label>
+          <div class="input-wrap">
+            <input type="password" id="newPwd">
+            <button type="button" class="eye-btn" data-target="newPwd">👁</button>
+          </div>
+        </div>
+        <button class="btn secondary" id="changePwdBtn">Đổi mật khẩu</button>
+      </div>
+
+      <div class="section-title" style="margin-top:24px;"><span class="bar"></span>Liên hệ Admin</div>
+      <a class="contact-btn" href="https://zalo.me/g/cqjkedcfykya15tp9r9w" target="_blank">
+        <span class="contact-icon">💬</span>
+        <div><div class="contact-label">Group Zalo PeakLove</div><div class="contact-url">zalo.me/g/cqjkedcfykya15tp9r9w</div></div>
+      </a>
+      <a class="contact-btn" href="https://t.me/dngocdz2000" target="_blank">
+        <span class="contact-icon">✈️</span>
+        <div><div class="contact-label">Admin Telegram</div><div class="contact-url">t.me/dngocdz2000</div></div>
+      </a>
+      <a class="contact-btn" href="https://zaloapp.com/qr/p/psfu4u3zznyx?src=qr" target="_blank">
+        <span class="contact-icon">📱</span>
+        <div><div class="contact-label">Admin Zalo (QR)</div><div class="contact-url">zaloapp.com/qr/p/psfu4u3zznyx</div></div>
+      </a>
+
+      <button class="btn danger" id="logoutBtn" style="margin-top:20px;">Đăng xuất</button>
     </section>
 
-    <section class="section" id="vip">
-      <div class="section-title"><div><span class="eyebrow">VIP MEMBERSHIP</span><h2>Khu vực <span class="gradient">VIP</span></h2></div><span class="tag">COMING SOON</span></div>
-      <div class="vip-panel"><div class="vip-symbol">✦</div><div><h3>VIP ACCESS</h3><p>Đây hiện là trang giới thiệu. Xác thực thành viên, thanh toán và quyền tải riêng cần backend an toàn.</p></div><a class="btn ghost" href="#api">Tìm hiểu thêm</a></div>
+    <!-- TAB MAIN FUNCTIONS -->
+    <section id="tab-main" class="tab-pane">
+      
+      <!-- THANH TÌM KIẾM -->
+      <div class="search-container">
+        <svg class="search-icon" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchFunc" placeholder="Tìm danh mục...">
+        <svg class="mic-icon" viewBox="0 0 24 24">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          <line x1="12" y1="19" x2="12" y2="22"></line>
+        </svg>
+      </div>
+
+      <!-- CẤU HÌNH PROXY -->
+      <div class="section-title" style="margin-top:10px;"><span class="bar"></span>Cấu hình Proxy</div>
+      <div class="panel" style="padding:10px;">
+        <div class="proxy-wrap">
+          <div class="proxy-circle" id="proxyCircle">
+            <div class="proxy-inner">
+              <div class="proxy-icon" id="proxyIconSafe">🌐</div>
+              <div class="proxy-label" id="proxyLabel">KẾT NỐI</div>
+              <div class="proxy-sub" id="proxySub">Nhấn để cấu hình</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="mainLocked" class="locked-banner">⚠ Vui lòng kết nối Proxy để mở khoá các chức năng</div>
+
+      <!-- MENU CHÍNH V1 -->
+      <div class="section-title"><span class="bar"></span>Menu Chính V1</div>
+      <div class="func-list" id="mainV1">
+        <button class="func-btn" data-func="rankpro" disabled>
+          <div class="func-icon-box">💠</div>
+          <div class="func-info">
+            <div class="func-name">Rank-PRO-70%</div>
+            <div class="func-desc">Can thiệp game, hỗ trợ nhẹ tâm bám đầu</div>
+          </div>
+          <div class="func-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        </button>
+        <button class="func-btn" data-func="phongutta" disabled>
+          <div class="func-icon-box">🏆</div>
+          <div class="func-info">
+            <div class="func-name">Phòng-Utta-80%</div>
+            <div class="func-desc">Đi phòng kéo siêu nhẹ tâm, bám đầu cực ngon</div>
+          </div>
+          <div class="func-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        </button>
+        <button class="func-btn" data-func="aimdrag" disabled>
+          <div class="func-icon-box">🎯</div>
+          <div class="func-info">
+            <div class="func-name">AimDrag</div>
+            <div class="func-desc">Nhẹ tâm hơn các chức năng khác</div>
+          </div>
+          <div class="func-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        </button>
+        <button class="func-btn" data-func="aimlockv1" disabled>
+          <div class="func-icon-box">🔒</div>
+          <div class="func-info">
+            <div class="func-name">AimLock v1</div>
+            <div class="func-desc">Tăng siêu bám đầu và fix rung</div>
+          </div>
+          <div class="func-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        </button>
+      </div>
+
+      <!-- MENU CHÍNH V2 -->
+      <div class="section-title" style="margin-top:24px;"><span class="bar"></span>Menu Chính V2</div>
+      <div class="func-list" id="mainV2">
+        <button class="func-btn" data-func="aimheadv1" disabled>
+          <div class="func-icon-box">👤</div>
+          <div class="func-info">
+            <div class="func-name">AimHead v1</div>
+            <div class="func-desc">Ngắm đầu tự động thế hệ mới</div>
+          </div>
+          <div class="func-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        </button>
+        <button class="func-btn" data-func="aimbodyv1" disabled>
+          <div class="func-icon-box">🛡️</div>
+          <div class="func-info">
+            <div class="func-name">AimBody v1</div>
+            <div class="func-desc">Ngắm thân, ổn định cao</div>
+          </div>
+          <div class="func-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        </button>
+        <button class="func-btn" data-func="dinhviv1" disabled>
+          <div class="func-icon-box">📍</div>
+          <div class="func-info">
+            <div class="func-name">Định Vị v1</div>
+            <div class="func-desc">Định vị đối thủ chính xác</div>
+          </div>
+          <div class="func-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        </button>
+        <button class="func-btn" data-func="aimnewv2" disabled>
+          <div class="func-icon-box">🚀</div>
+          <div class="func-info">
+            <div class="func-name">AimNew v2</div>
+            <div class="func-desc">Không can thiệp game, bám đầu tốt, FPS cao</div>
+          </div>
+          <div class="func-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        </button>
+      </div>
     </section>
 
-    <section class="section" id="api">
-      <span class="eyebrow">DEVELOPER ZONE</span><h2>API <span class="cyan">Documentation</span></h2>
-      <div class="code-card"><div class="code-top"><span>PUBLIC DATA ENDPOINT</span><span>JSON</span></div><code>GET /data/proxies.json</code><p>Đọc danh sách dữ liệu công khai dạng JSON. Đây không phải API có khóa bí mật hoặc proxy relay.</p></div>
+    <!-- TAB REVIEWS -->
+    <section id="tab-reviews" class="tab-pane">
+      <div class="section-title"><span class="bar"></span>Đánh giá từ người dùng</div>
+      <div id="reviewsList"></div>
+
+      <div class="section-title" style="margin-top:24px;"><span class="bar"></span>Gửi đánh giá của bạn</div>
+      <div class="panel">
+        <div class="stars-input" id="starsInput">
+          <span class="star" data-v="1">★</span>
+          <span class="star" data-v="2">★</span>
+          <span class="star" data-v="3">★</span>
+          <span class="star" data-v="4">★</span>
+          <span class="star" data-v="5">★</span>
+        </div>
+        <textarea id="reviewText" placeholder="Chia sẻ trải nghiệm của bạn về PeakLove..."></textarea>
+        <button class="btn" id="submitReview" style="margin-top:12px;">Gửi đánh giá</button>
+      </div>
+
+      <div class="section-title" style="margin-top:24px;"><span class="bar"></span>Thông báo từ Admin</div>
+      <div id="noticesList"></div>
     </section>
 
-    <section class="section admin-section" id="admin">
-      <span class="eyebrow">CONTROL PANEL</span><h2>Admin <span class="cyan">Preview</span></h2>
-      <div class="admin-note"><b>Chế độ xem trước</b><p>GitHub Pages không có máy chủ để đăng nhập hoặc lưu thay đổi. Để quản trị thật, cần kết nối backend và xác thực phía máy chủ.</p><a class="text-link" href="https://github.com/" target="_blank" rel="noopener">Mở GitHub Repository ↗</a></div>
-    </section>
   </main>
+  <nav class="bottom-nav">
+    <div class="nav-item active" data-tab="home"><div class="icon">🏠</div><div class="label">Trang chủ</div></div>
+    <div class="nav-item" data-tab="extra"><div class="icon">⚡</div><div class="label">Phụ</div></div>
+    <div class="nav-item" data-tab="main"><div class="icon">🎯</div><div class="label">Chính</div></div>
+    <div class="nav-item" data-tab="account"><div class="icon">👤</div><div class="label">T.Khoản</div></div>
+    <div class="nav-item" data-tab="reviews"><div class="icon">💬</div><div class="label">Đ.Giá</div></div>
+  </nav>
+</div>
 
-  <footer><a class="brand small-brand" href="#home"><span class="brand-mark">M</span><span>MOD<span class="cyan">PROXY</span></span></a><span>© <span id="year"></span> MOD PROXY VIP · Powered by GitHub Pages</span></footer>
-  <script src="assets/app.js"></script>
+<!-- ===== ADMIN ===== -->
+<div id="admin" class="screen">
+  <div class="wrap">
+    <div class="card">
+      <h2>Admin Panel</h2>
+      <p class="subtitle">Xác thực bằng UUID máy admin</p>
+      <div id="adminMsg" class="msg"></div>
+
+      <div id="adminAuthForm">
+        <div class="form-group">
+          <label>UUID máy admin</label>
+          <div class="input-wrap no-icon"><input type="text" id="adminUUIDInput" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" style="font-family:ui-monospace,monospace;font-size:12px;"></div>
+        </div>
+        <button class="btn" id="verifyAdminBtn">Xác thực</button>
+        <button class="btn secondary" id="backFromAdminAuth" style="margin-top:12px;">Quay lại</button>
+      </div>
+
+      <div id="adminPanel" style="display:none">
+        <div class="panel" style="background:rgba(0,255,136,.05);border-color:rgba(0,255,136,.2);">
+          <div class="info-row"><span class="k">Trạng thái</span><span class="v" style="color:var(--success)">✓ Đã xác thực</span></div>
+          <div class="info-row"><span class="k">Admin UUID</span><span class="v" id="adminUUIDLabel" style="font-size:10px;">-</span></div>
+        </div>
+
+        <div class="section-title"><span class="bar"></span>Tạo Key mới</div>
+        <div class="panel">
+          <div class="kv-row">
+            <div class="form-group" style="margin:0;">
+              <label>Số lượng key</label>
+              <div class="input-wrap no-icon"><input type="number" id="keyQty" value="1" min="1" max="50"></div>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label>Hạn dùng (ngày)</label>
+              <div class="input-wrap no-icon"><input type="number" id="keyDays" value="30" min="1" max="3650"></div>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:12px;">
+            <label>Thiết bị / key</label>
+            <div class="input-wrap no-icon"><input type="number" id="keyDevices" value="1" min="1" max="20"></div>
+          </div>
+          <button class="btn" id="genKeysBtn">Tạo Keys</button>
+          <div id="genResult" style="display:none;margin-top:12px;font-family:ui-monospace,monospace;font-size:12px;background:rgba(0,0,0,.4);padding:12px;border-radius:12px;word-break:break-all;"></div>
+        </div>
+
+        <div class="section-title"><span class="bar"></span>Quản lý Keys</div>
+        <div id="keysList"></div>
+
+        <div class="section-title" style="margin-top:24px;"><span class="bar"></span>Thông báo</div>
+        <div class="panel">
+          <textarea id="noticeInput" placeholder="Gửi thông báo tới toàn thể người dùng..."></textarea>
+          <button class="btn" id="sendNoticeBtn" style="margin-top:12px;">Gửi thông báo</button>
+        </div>
+
+        <button class="btn secondary" id="backFromAdmin" style="margin-top:20px;">Quay lại App</button>
+        <button class="btn danger" id="resetAllBtn" style="margin-top:12px;">Reset toàn bộ dữ liệu</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ CONFIG ============ */
+const ADMIN_UUID = '58232b7b-a7b1-46eb-93e7-fdffee43326d';
+const LS = {
+  users:'peaklove_users', current:'peaklove_currentUser', remember:'peaklove_remember',
+  keys:'peaklove_keys', deviceUUID:'peaklove_deviceUUID',
+  adminClaimedBy:'peaklove_adminClaimedBy', adminUnlocked:'peaklove_adminUnlocked',
+  reviews:'peaklove_reviews', notices:'peaklove_notices',
+  activeFuncs:'peaklove_activeFuncs_', keyAssign:'peaklove_keyAssign_',
+  activatedAt:'peaklove_activatedAt_', proxyState:'peaklove_proxy_',
+};
+
+/* ============ HELPERS ============ */
+const $ = id => document.getElementById(id);
+function showScreen(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); $(id).classList.add('active'); window.scrollTo(0,0); }
+function showMsg(el,text,type='info'){ el.textContent=text; el.className='msg show '+type; setTimeout(()=>{ if(el.textContent===text) el.className='msg'; }, 5000); }
+function hideMsg(el){ el.className='msg'; }
+const getUsers = ()=>{ try{return JSON.parse(localStorage.getItem(LS.users)||'[]');}catch{return[];} };
+const setUsers = u => localStorage.setItem(LS.users, JSON.stringify(u));
+const getKeys = ()=>{ try{return JSON.parse(localStorage.getItem(LS.keys)||'[]');}catch{return[];} };
+const setKeys = k => localStorage.setItem(LS.keys, JSON.stringify(k));
+const getReviews = ()=>{ try{return JSON.parse(localStorage.getItem(LS.reviews)||'[]');}catch{return[];} };
+const setReviews = r => localStorage.setItem(LS.reviews, JSON.stringify(r));
+const getNotices = ()=>{ try{return JSON.parse(localStorage.getItem(LS.notices)||'[]');}catch{return[];} };
+const setNotices = n => localStorage.setItem(LS.notices, JSON.stringify(n));
+
+async function sha256(str){
+  const buf = new TextEncoder().encode(str);
+  const hash = await crypto.subtle.digest('SHA-256', buf);
+  return Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+function initDeviceUUID(){
+  let id = localStorage.getItem(LS.deviceUUID);
+  if(!id){
+    id = (crypto.randomUUID) ? crypto.randomUUID() :
+      'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{
+        const r = Math.random()*16|0; return (c==='x'?r:(r&0x3|0x8)).toString(16);
+      });
+    localStorage.setItem(LS.deviceUUID, id);
+  }
+  return id;
+}
+
+function detectDevice(){
+  const ua = navigator.userAgent;
+  let device = 'Thiết bị lạ', os = 'Không rõ', exactModel = 'Không xác định';
+  if (/iPhone/.test(ua)) {
+    device = 'iPhone';
+    const m = ua.match(/OS (\d+)[._](\d+)/); os = m ? `iOS ${m[1]}.${m[2]}` : 'iOS';
+  } else if (/iPad/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+    device = 'iPad';
+    const m = ua.match(/OS (\d+)[._](\d+)/); os = m ? `iPadOS ${m[1]}.${m[2]}` : 'iPadOS';
+  } else if (/Android/.test(ua)) {
+    device = 'Android';
+    const m = ua.match(/Android (\d+(?:\.\d+)?)/); os = m ? `Android ${m[1]}` : 'Android';
+  } else if (/Windows/.test(ua)) { device = 'Máy tính'; os = 'Windows'; }
+  else if (/Mac OS X/.test(ua)) { device = 'Máy tính'; os = 'macOS'; }
+  else if (/Linux/.test(ua)) { device = 'Máy tính'; os = 'Linux'; }
+
+  const w = window.screen.width, h = window.screen.height, ratio = window.devicePixelRatio || 1;
+  const resolution = `${w}x${h} @${ratio}x`;
+
+  if (device === 'iPhone') {
+    if (w === 430 && h === 932) exactModel = 'iPhone 14 Pro Max / 15 Plus / 15 Pro Max';
+    else if (w === 428 && h === 926) exactModel = 'iPhone 12 Pro Max / 13 Pro Max / 14 Plus';
+    else if (w === 393 && h === 852) exactModel = 'iPhone 14 Pro / 15 Pro / 16 Pro';
+    else if (w === 390 && h === 844) exactModel = 'iPhone 12 / 13 / 14 / 16';
+    else if (w === 375 && h === 812) exactModel = 'iPhone X / XS / 11 Pro / 12 mini / 13 mini';
+    else if (w === 414 && h === 896) exactModel = 'iPhone XR / 11 / 11 Pro Max';
+    else if (w === 414 && h === 736) exactModel = 'iPhone 6+ / 7+ / 8+';
+    else if (w === 375 && h === 667) exactModel = 'iPhone 6 / 7 / 8 / SE2 / SE3';
+  } else if (device === 'iPad') { exactModel = 'iPad Series (' + w + 'x' + h + ')'; }
+
+  const cores = navigator.hardwareConcurrency || 'Không rõ';
+  return { device, exactModel, os, resolution, cores };
+}
+
+function fmtDate(ts){ const d=new Date(ts); return d.toLocaleDateString('vi-VN')+' '+d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}); }
+function fmtDays(ts){ const d=Math.ceil((ts-Date.now())/86400000); return d>0 ? d+' ngày' : 'Hết hạn'; }
+function fmtUsage(ts){ if(!ts) return '-'; const diff=Date.now()-ts; const d=Math.floor(diff/86400000), h=Math.floor((diff%86400000)/3600000), m=Math.floor((diff%3600000)/60000); return `${d}n ${h}h ${m}p`; }
+
+/* Hàm Sao Chép Key */
+window.copyKey = async (text, btnElement) => {
+  try {
+    await navigator.clipboard.writeText(text);
+    const originalText = btnElement.innerHTML;
+    btnElement.innerHTML = '✅ Đã chép';
+    btnElement.classList.add('copied');
+    setTimeout(() => {
+      btnElement.innerHTML = originalText;
+      btnElement.classList.remove('copied');
+    }, 2000);
+  } catch (err) {
+    // Fallback cho trình duyệt cũ
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+    alert('Đã sao chép: ' + text);
+  }
+};
+
+/* ============ SPLASH ============ */
+let prog = 0;
+function runSplash(){
+  const bar=$('progressBar'), text=$('progressText');
+  const t = setInterval(()=>{
+    prog += Math.random()*8 + 4;
+    if(prog >= 100){
+      prog = 100; clearInterval(t);
+      bar.style.width='100%'; text.textContent='100%';
+      setTimeout(afterSplash, 500);
+    } else {
+      bar.style.width = prog+'%'; text.textContent = Math.floor(prog)+'%';
+    }
+  }, 100);
+}
+
+function afterSplash(){
+  const remember = localStorage.getItem(LS.remember)==='true';
+  const current = localStorage.getItem(LS.current);
+  if(remember && current){
+    if (current === 'admin') {
+      enterApp('admin');
+      return;
+    }
+    const user = getUsers().find(u=>u.username===current);
+    if(user){
+      const keyAssign = localStorage.getItem(LS.keyAssign+current);
+      if(keyAssign) enterApp(current);
+      else enterKeyScreen(current);
+      return;
+    }
+  }
+  showScreen('auth');
+}
+
+/* ============ AUTH ============ */
+let authMode='login';
+document.querySelectorAll('#auth .tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    authMode = tab.dataset.tab;
+    document.querySelectorAll('#auth .tab').forEach(t=>t.classList.toggle('active', t===tab));
+    $('loginForm').style.display = authMode==='login' ? '' : 'none';
+    $('registerForm').style.display = authMode==='register' ? '' : 'none';
+    $('authTitle').textContent = authMode==='login' ? 'Đăng nhập' : 'Đăng ký';
+    $('authSubtitle').textContent = authMode==='login' ? 'Chào mừng trở lại PeakLove' : 'Tạo tài khoản mới tại PeakLove';
+    hideMsg($('authMsg'));
+  });
+});
+
+document.querySelectorAll('.eye-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const inp = $(btn.dataset.target);
+    if(!inp) return;
+    if(inp.type==='password'){ inp.type='text'; btn.textContent='🙈'; }
+    else { inp.type='password'; btn.textContent='👁'; }
+  });
+});
+
+$('loginForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const username = $('loginUsername').value.trim(), password = $('loginPassword').value;
+  if(!username||!password) return showMsg($('authMsg'),'Vui lòng nhập đầy đủ','error');
+  const user = getUsers().find(u=>u.username===username);
+  if(!user) return showMsg($('authMsg'),'Tài khoản không tồn tại','error');
+  if(user.passwordHash !== await sha256(password)) return showMsg($('authMsg'),'Mật khẩu sai','error');
+  localStorage.setItem(LS.current, username);
+  localStorage.setItem(LS.remember, $('rememberMe').checked ? 'true':'false');
+  const keyAssign = localStorage.getItem(LS.keyAssign+username);
+  if(keyAssign) enterApp(username); else enterKeyScreen(username);
+});
+
+$('registerForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const username = $('regUsername').value.trim(), pw = $('regPassword').value, pw2 = $('regPassword2').value;
+  if(!username||!pw||!pw2) return showMsg($('authMsg'),'Nhập đầy đủ thông tin','error');
+  if(username.length<3) return showMsg($('authMsg'),'Tên tối thiểu 3 ký tự','error');
+  if(pw.length<4) return showMsg($('authMsg'),'Mật khẩu tối thiểu 4 ký tự','error');
+  if(pw!==pw2) return showMsg($('authMsg'),'Mật khẩu nhập lại không khớp','error');
+  const users = getUsers();
+  if(users.find(u=>u.username===username)) return showMsg($('authMsg'),'Tên đã tồn tại','error');
+  users.push({username, passwordHash: await sha256(pw), createdAt: Date.now()});
+  setUsers(users);
+  localStorage.setItem(LS.current, username);
+  localStorage.setItem(LS.remember, 'true');
+  showMsg($('authMsg'),'Đăng ký thành công!','success');
+  setTimeout(()=>enterKeyScreen(username), 500);
+});
+
+$('openAdminFromAuth').addEventListener('click', ()=>{ showScreen('admin'); resetAdminView(); });
+$('openAdminFromAuth2').addEventListener('click', ()=>{ showScreen('admin'); resetAdminView(); });
+
+/* ============ KEY ============ */
+function enterKeyScreen(username){ showScreen('keyScreen'); }
+
+$('keyForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const code = $('keyInput').value.trim().toUpperCase();
+  if(!code) return showMsg($('keyMsg'),'Nhập key','error');
+  const current = localStorage.getItem(LS.current);
+  const deviceUUID = localStorage.getItem(LS.deviceUUID);
+  const {device, exactModel, os, resolution} = detectDevice();
+  const keys = getKeys();
+  const key = keys.find(k=>k.code===code);
+  if(!key) return showMsg($('keyMsg'),'Key không hợp lệ','error');
+  if(Date.now() > key.expiresAt) return showMsg($('keyMsg'),'Key đã hết hạn','error');
+
+  const existingDevice = key.devices.find(d=>d.deviceUUID===deviceUUID);
+  if(existingDevice){
+    if(existingDevice.username !== current){
+      return showMsg($('keyMsg'),`Key đang dùng bởi tài khoản khác trên thiết bị này`,'error');
+    }
+  } else {
+    if(key.devices.length >= key.maxDevices)
+      return showMsg($('keyMsg'),`Key đã đạt giới hạn ${key.maxDevices} thiết bị`,'error');
+    key.devices.push({ deviceUUID, username: current, device, exactModel, os, resolution, usedAt: Date.now() });
+  }
+  setKeys(keys);
+  localStorage.setItem(LS.keyAssign+current, code);
+  localStorage.setItem(LS.activatedAt+current, Date.now());
+
+  showSuccessScreen(current, key);
+});
+
+function showSuccessScreen(username, key){
+  const {device, exactModel, os, resolution} = detectDevice();
+  const now = Date.now();
+  $('successCard').innerHTML = `
+    <div class="row"><span class="k">Thời gian kích hoạt</span><span class="v">${fmtDate(now)}</span></div>
+    <div class="row"><span class="k">Tên thiết bị</span><span class="v">${device}</span></div>
+    <div class="row"><span class="k">Dòng máy</span><span class="v" style="color:var(--warn)">${exactModel}</span></div>
+    <div class="row"><span class="k">Hệ điều hành</span><span class="v">${os}</span></div>
+    <div class="row"><span class="k">Tài khoản</span><span class="v">${username}</span></div>
+    <div class="row"><span class="k">Key</span><span class="v" style="color:var(--primary)">${key.code}</span></div>
+    <div class="row"><span class="k">Hạn sử dụng</span><span class="v">${fmtDate(key.expiresAt)}</span></div>
+    <div class="row"><span class="k">Còn lại</span><span class="v" style="color:var(--success)">${fmtDays(key.expiresAt)}</span></div>
+  `;
+  showScreen('successScreen');
+  setTimeout(()=>enterApp(username), 5000);
+}
+
+$('enterAppBtn').addEventListener('click', ()=>{
+  const current = localStorage.getItem(LS.current);
+  if(current) enterApp(current);
+});
+$('logoutFromKey').addEventListener('click', ()=>{
+  localStorage.removeItem(LS.current);
+  showScreen('auth');
+});
+
+/* ============ APP ============ */
+let appRefreshInterval = null;
+
+function enterApp(username){
+  $('currentUserLabel').textContent = username;
+  showScreen('app');
+  renderAppData(username);
+  if(appRefreshInterval) clearInterval(appRefreshInterval);
+  appRefreshInterval = setInterval(()=>renderAppData(username), 60000);
+}
+
+function getUserKey(username){
+  if (username === 'admin') {
+    return { code: 'ADMIN-MASTER', expiresAt: Date.now() + 999*86400000, maxDevices: 999, devices: [] };
+  }
+  const code = localStorage.getItem(LS.keyAssign+username);
+  if(!code) return null;
+  return getKeys().find(k=>k.code===code) || null;
+}
+
+function renderAppData(username){
+  const key = getUserKey(username);
+  const deviceUUID = localStorage.getItem(LS.deviceUUID);
+  const {device, exactModel, os, resolution, cores} = detectDevice();
+  const activatedAt = parseInt(localStorage.getItem(LS.activatedAt+username)||'0') || null;
+
+  $('homeUsername').textContent = username;
+  $('homeDeviceName').textContent = device;
+  $('homeKey').textContent = key ? key.code : 'Chưa có key';
+  $('homeExpiry').textContent = key ? fmtDays(key.expiresAt) : '-';
+  $('homeUsage').textContent = fmtUsage(activatedAt);
+
+  $('accUser').textContent = username;
+  $('accDevice').textContent = device;
+  $('accModel').textContent = exactModel;
+  $('accOS').textContent = os;
+  $('accResolution').textContent = resolution;
+  $('accCores').textContent = cores;
+  $('accExpiry').textContent = key ? fmtDate(key.expiresAt) : '-';
+  $('accKey').textContent = key ? key.code : '-';
+  $('accUUID').textContent = deviceUUID;
+
+  renderFuncStates(username);
+  renderReviews();
+  renderNotices();
+  
+  const proxyOn = localStorage.getItem(LS.proxyState+username)==='true';
+  setProxyUI(proxyOn);
+}
+
+function renderFuncStates(username){
+  const active = JSON.parse(localStorage.getItem(LS.activeFuncs+username)||'{}');
+  document.querySelectorAll('.func-btn').forEach(btn=>{
+    const f = btn.dataset.func;
+    if(!f) return;
+    btn.classList.toggle('on', !!active[f]);
+  });
+}
+
+function setProxyUI(connected){
+  const c = $('proxyCircle');
+  c.classList.remove('connecting','connected');
+  if(connected){
+    c.classList.add('connected');
+    $('proxyLabel').textContent = 'ĐÃ KẾT NỐI';
+    $('proxySub').textContent = 'Proxy đang hoạt động';
+    $('proxyIconSafe').textContent = '✓';
+    $('mainLocked').style.display = 'none';
+    document.querySelectorAll('#mainV1 .func-btn, #mainV2 .func-btn').forEach(b=>{
+      b.removeAttribute('disabled');
+    });
+    renderFuncStates(localStorage.getItem(LS.current)||'');
+  } else {
+    $('proxyLabel').textContent = 'KẾT NỐI';
+    $('proxySub').textContent = 'Nhấn để cấu hình';
+    $('proxyIconSafe').textContent = '🌐';
+    $('mainLocked').style.display = 'block';
+    document.querySelectorAll('#mainV1 .func-btn, #mainV2 .func-btn').forEach(b=>{
+      b.setAttribute('disabled','');
+    });
+    renderFuncStates(localStorage.getItem(LS.current)||'');
+  }
+}
+
+$('proxyCircle').addEventListener('click', ()=>{
+  const username = localStorage.getItem(LS.current);
+  if(!username) return;
+  const current = localStorage.getItem(LS.proxyState+username)==='true';
+  const c = $('proxyCircle');
+  if(current){
+    localStorage.setItem(LS.proxyState+username,'false');
+    setProxyUI(false);
+    return;
+  }
+  c.classList.add('connecting');
+  $('proxyLabel').textContent = 'ĐANG KẾT NỐI';
+  $('proxySub').textContent = 'Vui lòng đợi...';
+  setTimeout(()=>{
+    localStorage.setItem(LS.proxyState+username,'true');
+    setProxyUI(true);
+  }, 2000);
+});
+
+document.querySelectorAll('.func-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    if(btn.hasAttribute('disabled')) return;
+    const username = localStorage.getItem(LS.current);
+    if(!username) return;
+    const f = btn.dataset.func;
+    const active = JSON.parse(localStorage.getItem(LS.activeFuncs+username)||'{}');
+    active[f] = !active[f];
+    localStorage.setItem(LS.activeFuncs+username, JSON.stringify(active));
+    renderFuncStates(username);
+  });
+});
+
+/* Thanh Tìm kiếm */
+function filterFunctions() {
+  const query = $('searchFunc').value.toLowerCase();
+  document.querySelectorAll('.func-btn').forEach(btn => {
+    const text = btn.textContent.toLowerCase();
+    if(text.includes(query)) btn.classList.remove('hidden');
+    else btn.classList.add('hidden');
+  });
+}
+$('searchFunc').addEventListener('input', filterFunctions);
+
+/* ============ TABS ============ */
+document.querySelectorAll('.nav-item').forEach(item=>{
+  item.addEventListener('click', ()=>{
+    document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
+    item.classList.add('active');
+    document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+    $('tab-'+item.dataset.tab).classList.add('active');
+  });
+});
+
+/* ============ CHANGE PASSWORD ============ */
+$('changePwdBtn').addEventListener('click', async ()=>{
+  const username = localStorage.getItem(LS.current);
+  const oldPwd = $('oldPwd').value, newPwd = $('newPwd').value;
+  if(!oldPwd||!newPwd) return showMsg($('pwdMsg'),'Nhập đầy đủ','error');
+  if(newPwd.length<4) return showMsg($('pwdMsg'),'Mật khẩu mới tối thiểu 4 ký tự','error');
+  const users = getUsers();
+  const user = users.find(u=>u.username===username);
+  if(!user) return showMsg($('pwdMsg'),'Không tìm thấy user','error');
+  if(user.passwordHash !== await sha256(oldPwd)) return showMsg($('pwdMsg'),'Mật khẩu cũ sai','error');
+  user.passwordHash = await sha256(newPwd);
+  setUsers(users);
+  $('oldPwd').value=''; $('newPwd').value='';
+  showMsg($('pwdMsg'),'Đổi mật khẩu thành công!','success');
+});
+
+/* ============ REVIEWS & NOTICES ============ */
+let reviewStars = 0;
+document.querySelectorAll('#starsInput .star').forEach(s=>{
+  s.addEventListener('click', ()=>{
+    reviewStars = parseInt(s.dataset.v);
+    document.querySelectorAll('#starsInput .star').forEach(x=>{
+      x.classList.toggle('on', parseInt(x.dataset.v) <= reviewStars);
+    });
+  });
+});
+
+$('submitReview').addEventListener('click', ()=>{
+  const username = localStorage.getItem(LS.current);
+  const text = $('reviewText').value.trim();
+  if(!reviewStars) return alert('Vui lòng chọn số sao');
+  if(!text) return alert('Vui lòng nhập nội dung đánh giá');
+  const reviews = getReviews();
+  reviews.unshift({username, stars: reviewStars, text, date: Date.now()});
+  setReviews(reviews);
+  $('reviewText').value = '';
+  reviewStars = 0;
+  document.querySelectorAll('#starsInput .star').forEach(x=>x.classList.remove('on'));
+  renderReviews();
+});
+
+function renderReviews(){
+  const list = $('reviewsList');
+  const reviews = getReviews();
+  if(!reviews.length){
+    list.innerHTML = '<div class="panel"><div class="hint-text">Chưa có đánh giá nào</div></div>';
+    return;
+  }
+  list.innerHTML = reviews.map(r=>`
+    <div class="review-item">
+      <div class="review-head">
+        <div class="review-author">${r.username}</div>
+        <div class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+      </div>
+      <div class="review-text">${r.text}</div>
+      <div class="review-date">${fmtDate(r.date)}</div>
+    </div>
+  `).join('');
+}
+
+function renderNotices(){
+  const list = $('noticesList');
+  const notices = getNotices();
+  if(!notices.length){
+    list.innerHTML = '<div class="panel"><div class="hint-text">Chưa có thông báo</div></div>';
+    return;
+  }
+  list.innerHTML = notices.map(n=>`
+    <div class="review-item" style="border-color:rgba(178,0,255,.3);background:rgba(178,0,255,.05);">
+      <div class="review-head">
+        <div class="review-author" style="color:var(--primary2);">📢 Admin</div>
+        <div class="review-date">${fmtDate(n.date)}</div>
+      </div>
+      <div class="review-text">${n.text}</div>
+    </div>
+  `).join('');
+}
+
+/* ============ LOGOUT ============ */
+$('logoutBtn').addEventListener('click', ()=>{
+  if(!confirm('Đăng xuất khỏi tài khoản này?')) return;
+  localStorage.removeItem(LS.current);
+  localStorage.removeItem(LS.remember);
+  if(appRefreshInterval) clearInterval(appRefreshInterval);
+  showScreen('auth');
+});
+
+/* ============ ADMIN ============ */
+function resetAdminView(){
+  const unlocked = localStorage.getItem(LS.adminUnlocked)==='true';
+  $('adminAuthForm').style.display = unlocked ? 'none' : '';
+  $('adminPanel').style.display = unlocked ? '' : 'none';
+  if(unlocked) renderAdminPanel();
+  hideMsg($('adminMsg'));
+}
+
+$('verifyAdminBtn').addEventListener('click', ()=>{
+  const input = $('adminUUIDInput').value.trim().toLowerCase();
+  if(input !== ADMIN_UUID.toLowerCase())
+    return showMsg($('adminMsg'),'UUID không đúng','error');
+
+  const thisDevice = localStorage.getItem(LS.deviceUUID);
+  const claimedBy = localStorage.getItem(LS.adminClaimedBy);
+
+  if(!claimedBy){
+    localStorage.setItem(LS.adminClaimedBy, thisDevice);
+    localStorage.setItem(LS.adminUnlocked, 'true');
+    showMsg($('adminMsg'),'Xác thực thành công! Thiết bị này đã được đăng ký là Admin duy nhất.','success');
+    setTimeout(loginAsAdmin, 800);
+    return;
+  }
+  if(claimedBy === thisDevice){
+    localStorage.setItem(LS.adminUnlocked, 'true');
+    showMsg($('adminMsg'),'Xác thực thành công!','success');
+    setTimeout(loginAsAdmin, 600);
+    return;
+  }
+  showMsg($('adminMsg'),'UUID đã được đăng ký trên thiết bị khác. Chỉ 1 thiết bị admin duy nhất được phép.','error');
+});
+
+// Hàm đăng nhập nhanh vào App với quyền Admin
+function loginAsAdmin() {
+  localStorage.setItem(LS.current, 'admin');
+  localStorage.setItem(LS.remember, 'true');
+  localStorage.setItem(LS.keyAssign + 'admin', 'ADMIN-MASTER');
+  localStorage.setItem(LS.activatedAt + 'admin', Date.now());
+  enterApp('admin');
+}
+
+function renderAdminPanel(){
+  $('adminUUIDLabel').textContent = ADMIN_UUID;
+  renderKeysList();
+}
+
+/* CẬP NHẬT: Hiển thị nút Sao chép trong danh sách Key */
+function renderKeysList(){
+  const keys = getKeys();
+  const list = $('keysList');
+  if(!keys.length){
+    list.innerHTML = '<div class="panel"><div class="hint-text">Chưa có key nào. Hãy tạo key mới.</div></div>';
+    return;
+  }
+  list.innerHTML = keys.map(k=>{
+    const expired = Date.now() > k.expiresAt;
+    const devices = k.devices.map(d=>`
+      <div class="device-row">
+        <div>${d.exactModel || d.device}</div>
+        <div>${d.os}</div>
+        <div>${d.username}</div>
+      </div>
+    `).join('');
+    return `
+      <div class="key-card">
+        <div class="key-header">
+          <div class="code">${k.code}</div>
+          <button class="copy-btn" onclick="copyKey('${k.code}', this)">📋 Sao chép</button>
+        </div>
+        <div class="meta">Hạn sử dụng: ${fmtDate(k.expiresAt)} · ${expired ? '<span style="color:var(--danger)">HẾT HẠN</span>' : `<span style="color:var(--success)">${fmtDays(k.expiresAt)}</span>`}</div>
+        <div class="meta">Thiết bị sử dụng: ${k.devices.length}/${k.maxDevices}</div>
+        ${devices ? `<div style="margin-top:8px;font-size:10px;color:var(--muted);grid-column:1/-1;">
+          <div class="device-row" style="background:none;padding:4px 8px;font-weight:700;color:var(--muted);">
+            <div style="color:var(--muted);">THIẾT BỊ</div>
+            <div style="color:var(--muted);">HỆ ĐIỀU HÀNH</div>
+            <div style="color:var(--muted);text-align:right;">TÀI KHOẢN</div>
+          </div>
+          ${devices}
+        </div>` : '<div class="meta" style="color:var(--warn);margin-top:4px;">Chưa có thiết bị sử dụng</div>'}
+        <button class="link danger" style="margin-top:8px;" onclick="delKey('${k.code}')">Xoá key</button>
+      </div>
+    `;
+  }).join('');
+}
+
+window.delKey = code =>{
+  if(!confirm('Xoá key '+code+'?')) return;
+  setKeys(getKeys().filter(k=>k.code!==code));
+  renderKeysList();
+};
+
+$('genKeysBtn').addEventListener('click', ()=>{
+  const qty = Math.max(1, Math.min(50, parseInt($('keyQty').value)||1));
+  const days = Math.max(1, parseInt($('keyDays').value)||30);
+  const devices = Math.max(1, Math.min(20, parseInt($('keyDevices').value)||1));
+  const keys = getKeys();
+  const generated = [];
+  for(let i=0;i<qty;i++){
+    const p = ()=>Math.random().toString(36).substring(2,6).toUpperCase();
+    let code;
+    do { code = 'PEAKLOVE-'+p()+'-'+p(); } while(keys.find(k=>k.code===code));
+    keys.push({
+      code, createdAt: Date.now(), expiresAt: Date.now() + days*86400000, maxDevices: devices, devices: [],
+    });
+    generated.push(code);
+  }
+  setKeys(keys);
+  $('genResult').style.display='block';
+  $('genResult').innerHTML = `✅ Đã tạo ${qty} key:<br><br>` + generated.join('<br>');
+  renderKeysList();
+});
+
+$('sendNoticeBtn').addEventListener('click', ()=>{
+  const text = $('noticeInput').value.trim();
+  if(!text) return alert('Nhập nội dung thông báo');
+  const notices = getNotices();
+  notices.unshift({text, date: Date.now()});
+  setNotices(notices);
+  $('noticeInput').value = '';
+  alert('Đã gửi thông báo tới toàn thể người dùng!');
+});
+
+$('backFromAdminAuth').addEventListener('click', goBackFromAdmin);
+$('backFromAdmin').addEventListener('click', goBackFromAdmin);
+
+function goBackFromAdmin(){
+  const current = localStorage.getItem(LS.current);
+  if(current){
+    if(localStorage.getItem(LS.keyAssign+current) || current === 'admin') enterApp(current);
+    else enterKeyScreen(current);
+  } else showScreen('auth');
+}
+
+$('resetAllBtn').addEventListener('click', ()=>{
+  if(!confirm('⚠ Xoá TOÀN BỘ dữ liệu (users, keys, đánh giá, thông báo, admin)?')) return;
+  localStorage.clear();
+  location.reload();
+});
+
+$('openAdminBtn').addEventListener('click', ()=>{ showScreen('admin'); resetAdminView(); });
+
+/* ============ IPA INSPECTOR ============ */
+const dropZone = $('dropZone'), ipaInput = $('ipaInput');
+if(dropZone){
+  dropZone.addEventListener('click', ()=>ipaInput.click());
+  dropZone.addEventListener('dragover', e=>{ e.preventDefault(); dropZone.classList.add('dragover'); });
+  dropZone.addEventListener('dragleave', ()=>dropZone.classList.remove('dragover'));
+  dropZone.addEventListener('drop', e=>{
+    e.preventDefault(); dropZone.classList.remove('dragover');
+    const f = e.dataTransfer.files[0]; if(f) handleIPA(f);
+  });
+  ipaInput.addEventListener('change', e=>{ const f=e.target.files[0]; if(f) handleIPA(f); });
+}
+
+async function handleIPA(file){
+  const result = $('ipaResult');
+  result.innerHTML = '<div style="color:var(--muted);font-size:13px;margin-top:14px;text-align:center;">Đang phân tích...</div>';
+  try{
+    if(!/\.ipa$/i.test(file.name)){
+      result.innerHTML = '<div class="msg show error">Chỉ hỗ trợ file .ipa</div>';
+      return;
+    }
+    const zip = await JSZip.loadAsync(file);
+    const entries = Object.keys(zip.files);
+    const apps = entries.filter(f => /^Payload\/[^/]+\.app\/$/.test(f));
+    if(!apps.length){
+      result.innerHTML = '<div class="msg show error">Không tìm thấy .app trong Payload</div>';
+      return;
+    }
+    const appDir = apps[0], appName = appDir.split('/')[1];
+
+    let info = null, note = '';
+    const infoFile = zip.file(appDir + 'Info.plist');
+    if(infoFile){
+      const bytes = await infoFile.async('uint8array');
+      const isBinary = bytes[0]===0x62 && bytes[1]===0x70;
+      if(isBinary){ info = extractBinary(bytes); note = 'Binary plist – trích xuất một phần'; }
+      else {
+        try{ info = parseXML(new TextDecoder('utf-8').decode(bytes)); note='XML plist – đọc đầy đủ'; }
+        catch{ note='Không đọc được Info.plist'; }
+      }
+    }
+
+    const hasAssetsCar = !!zip.file(appDir + 'Assets.car');
+    const rows = [
+      ['Tên file', file.name],
+      ['Kích thước', (file.size/1024/1024).toFixed(2)+' MB'],
+      ['Bundle (.app)', appName],
+    ];
+    if(info?.CFBundleIdentifier) rows.push(['Bundle ID', info.CFBundleIdentifier]);
+    if(info?.CFBundleDisplayName || info?.CFBundleName) rows.push(['Tên hiển thị', info.CFBundleDisplayName || info.CFBundleName]);
+    if(info?.CFBundleShortVersionString) rows.push(['Version', info.CFBundleShortVersionString]);
+    if(info?.CFBundleVersion) rows.push(['Build', info.CFBundleVersion]);
+    rows.push(['Có Assets.car', hasAssetsCar ? 'Có':'Không']);
+    if(note) rows.push(['Ghi chú', note]);
+
+    const kvHtml = rows.map(([k,v])=>`<div class="info-row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
+    const files = entries.filter(f=>!zip.files[f].dir).slice(0,100);
+    const fileHtml = files.map(f=>`<div>${f}</div>`).join('');
+
+    result.innerHTML = `
+      <div style="margin-top:14px;">
+        ${kvHtml}
+        <div style="font-size:12px;font-weight:700;margin-top:12px;color:var(--primary);">Files (tối đa 100)</div>
+        <div class="file-list">${fileHtml}</div>
+      </div>`;
+  }catch(err){
+    result.innerHTML = `<div class="msg show error">Lỗi: ${err.message}</div>`;
+  }
+}
+
+function extractBinary(bytes){
+  const info = {};
+  const text = new TextDecoder('latin1').decode(bytes);
+  const idx = text.indexOf('CFBundleIdentifier');
+  if(idx >= 0){
+    const tail = text.substring(idx, idx+800);
+    const m = tail.match(/[a-zA-Z0-9_-]+\.[a-zA-Z0-9_.-]{3,}/g) || [];
+    const b = m.find(x=>/^(com|org|io|net|dev|app|vn)\.[a-zA-Z0-9]/i.test(x) && x!=='CFBundleIdentifier');
+    if(b) info.CFBundleIdentifier = b;
+  }
+  const vIdx = text.indexOf('CFBundleShortVersionString');
+  if(vIdx >= 0){
+    const m = text.substring(vIdx, vIdx+600).match(/\b\d+\.\d+(\.\d+)?\b/);
+    if(m) info.CFBundleShortVersionString = m[0];
+  }
+  return info;
+}
+
+function parseXML(text){
+  const doc = new DOMParser().parseFromString(text, 'text/xml');
+  const plist = doc.querySelector('plist');
+  if(!plist || !plist.firstElementChild) return null;
+  return parseNode(plist.firstElementChild);
+}
+function parseNode(node){
+  if(!node) return null;
+  const t = node.tagName;
+  if(t==='dict'){
+    const obj = {};
+    const ch = node.children;
+    for(let i=0;i<ch.length;i+=2){
+      if(ch[i].tagName==='key') obj[ch[i].textContent] = parseNode(ch[i+1]);
+    }
+    return obj;
+  }
+  if(t==='array') return Array.from(node.children).map(parseNode);
+  if(t==='string') return node.textContent;
+  if(t==='integer') return parseInt(node.textContent, 10);
+  if(t==='real') return parseFloat(node.textContent);
+  if(t==='true') return true;
+  if(t==='false') return false;
+  if(t==='date') return node.textContent;
+  if(t==='data') return node.textContent;
+  return node.textContent;
+}
+
+/* ============ INIT ============ */
+(function(){
+  initDeviceUUID();
+  const keys = getKeys();
+  if(!keys.find(k=>k.code==='PEAKLOVE-DEMO-2024')){
+    keys.push({
+      code:'PEAKLOVE-DEMO-2024',
+      createdAt: Date.now(),
+      expiresAt: Date.now() + 30*86400000,
+      maxDevices: 1,
+      devices: [],
+    });
+    setKeys(keys);
+  }
+  runSplash();
+})();
+</script>
 </body>
 </html>
