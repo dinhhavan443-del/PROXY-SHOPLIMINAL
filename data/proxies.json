@@ -1,1 +1,30 @@
-{"proxies":[{"name":"Demo HTTP Node","protocol":"HTTP","host":"proxy.example.com","port":8080,"country":"Demo","status":"Sample only"},{"name":"Demo SOCKS5 Node","protocol":"SOCKS5","host":"socks.example.com","port":1080,"country":"Demo","status":"Sample only"}]}
+{
+  "updated": "demo",
+  "notice": "Dữ liệu minh họa, không phải proxy đã xác minh hoặc dịch vụ relay.",
+  "proxies": [
+    {
+      "name": "Demo HTTP Node",
+      "type": "HTTP",
+      "host": "example.com:8080",
+      "region": "Demo",
+      "status": "MẪU",
+      "note": "Thay bằng dữ liệu của bạn"
+    },
+    {
+      "name": "Demo SOCKS5 Node",
+      "type": "SOCKS5",
+      "host": "proxy.example.com:1080",
+      "region": "Demo",
+      "status": "MẪU",
+      "note": "Thay bằng dữ liệu của bạn"
+    },
+    {
+      "name": "Demo HTTPS Node",
+      "type": "HTTPS",
+      "host": "secure.example.com:443",
+      "region": "Demo",
+      "status": "MẪU",
+      "note": "Thay bằng dữ liệu của bạn"
+    }
+  ]
+}
