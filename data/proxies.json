@@ -1,1 +1,1 @@
-
+{"proxies":[{"name":"Demo HTTP Node","protocol":"HTTP","host":"proxy.example.com","port":8080,"country":"Demo","status":"Sample only"},{"name":"Demo SOCKS5 Node","protocol":"SOCKS5","host":"socks.example.com","port":1080,"country":"Demo","status":"Sample only"}]}
